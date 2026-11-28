@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/configuration/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Secrets and local configuration
+Secrets.xcconfig
+*.local.xcconfig
+.env
+.env.*
+
+# Licensed fonts are not redistributed with the public repository.
+# Add your own licensed copies locally; see Delivery/Resources/Fonts/README.md.
+*.ttf
+*.otf
