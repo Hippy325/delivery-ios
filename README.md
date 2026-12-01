@@ -55,6 +55,37 @@ UIImage.trashIcon
 Если шрифт не добавлен, `UIFont`-обёртки автоматически откатываются на системный
 SF Pro, поэтому проект собирается и запускается без него.
 
+## Конфигурация и секреты
+
+Адрес сервера — это конфигурация, а не секрет. Он лежит в
+`Delivery/Resources/AppConfig.plist` и может находиться в репозитории:
+
+```xml
+<key>API_BASE_URL</key>
+<string>http://192.168.129.120:8000</string>
+```
+
+API-ключ — секрет. Он лежит в `Delivery/Resources/Secrets.plist`, который
+добавлен в `.gitignore` и не должен попадать в публичный репозиторий:
+
+```xml
+<key>API_KEY</key>
+<string>ваш-ключ</string>
+```
+
+Шаблон лежит в [`Secrets.example.plist`](Secrets.example.plist) в корне проекта.
+Скопируйте его в `Delivery/Resources/Secrets.plist` и заполните `API_KEY`.
+
+Код читает значения через:
+
+```swift
+AppConfig.apiBaseURL   // AppConfig.plist
+AppSecrets.apiKey      // Secrets.plist
+```
+
+Если `Secrets.plist` отсутствует, приложение собирается, а `AppSecrets.apiKey`
+возвращает `nil`.
+
 ## Следующие шаги
 
 - сетевой слой `APIClient` и конфигурация окружений;

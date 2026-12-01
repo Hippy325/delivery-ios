@@ -16,6 +16,7 @@ xcuserdata/
 .swiftpm/
 
 # Secrets and local configuration
+Secrets.plist
 Secrets.xcconfig
 *.local.xcconfig
 .env
