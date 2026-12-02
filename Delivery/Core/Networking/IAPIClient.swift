@@ -10,6 +10,7 @@ import Foundation
 protocol IAPIClient: AnyObject {
     func perform<T: Decodable>(
         _ request: APIRequest,
+        type: T.Type,
         completion: @escaping (Result<T, APIError>) -> Void
     )
 }

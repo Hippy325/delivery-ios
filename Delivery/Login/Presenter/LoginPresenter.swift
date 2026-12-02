@@ -1,0 +1,90 @@
+//
+//  LoginPresenter.swift
+//  Delivery
+//
+//  Created by Tigran Garibyan on 02.12.2026.
+//
+
+import Foundation
+
+final class LoginPresenter: ILoginPresenter {
+    
+    private let loginService: ILoginService
+    private let authorKeychain: IAuthorKeychain
+    private let router: ILoginRouter
+    private var nickname: String = ""
+    private var isLoading = false
+   
+    weak var view: ILoginView?
+    
+    init(
+        loginService: ILoginService,
+        authorKeychain: IAuthorKeychain,
+        router: ILoginRouter
+    ) {
+        self.loginService = loginService
+        self.authorKeychain = authorKeychain
+        self.router = router
+    }
+
+    private func validate() -> String? {
+        let trimmedNickname = nickname.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        guard !trimmedNickname.isEmpty else {
+            return "Введите ник"
+        }
+        
+        guard trimmedNickname.count <= 30 else {
+            return "Ник должен быть не длиннее 30 символов"
+        }
+        
+        guard trimmedNickname.allSatisfy({ $0.isLetter || $0.isNumber }) else {
+            return "Ник может содержать только буквы и цифры"
+        }
+        
+        let lettersCount = trimmedNickname.filter { $0.isLetter }.count
+        
+        guard lettersCount >= 4 else {
+            return "Ник должен содержать минимум 4 буквы"
+        }
+        
+        nickname = trimmedNickname
+        return nil
+    }
+    
+    func login() {
+        guard !isLoading else { return }
+        
+        if let validate = validate() {
+            view?.textFieldError(validate)
+            return
+        }
+        
+        isLoading = true
+        view?.showLoading()
+        
+        loginService.login(
+            nickname: nickname
+        ) { [weak self] result in
+            guard let self else { return }
+            isLoading = false
+            view?.hideLoading()
+            
+            switch result {
+            case .failure(let error):
+                view?.showApiError(error: error)
+            case .success(let dto):
+                do {
+                    try authorKeychain.save(dto.id)
+                    router.moveToMain()
+                } catch (let error) {
+                    view?.showError(error: error)
+                }
+            }
+        }
+    }
+    
+    func updateNickname(_ value: String) {
+        nickname = value
+    }
+}

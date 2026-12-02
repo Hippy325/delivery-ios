@@ -26,10 +26,25 @@ protocol APIRequest {
 }
 
 extension APIRequest {
+    var body: Data? {
+        nil
+    }
+    
+    var headers: [String: String] {
+        [:]
+    }
+    
+    var method: HTTPMethod {
+        .GET
+    }
+    
+    var query: [String: String] {
+        [:]
+    }
+    
     var requiresAuthor: Bool {
         false
     }
 }
 
-/// Маркер для эндпоинтов, которые возвращают `204 No Content` или пустое тело.
 struct EmptyResponse: Decodable {}
