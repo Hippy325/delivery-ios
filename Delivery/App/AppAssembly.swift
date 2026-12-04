@@ -12,34 +12,51 @@ final class AppAssembly {
     private let apiClient: IAPIClient
     private let loginService: ILoginService
     private let authorKeychain: IAuthorKeychain
-    private let loginAssembly: LoginAssembly
+    private let loginAssembly: ILoginAssembly
+    private let mainAssembly: IMainAssembly
 
     init() {
         let session = URLSession.shared
         let decoder = JSONDecoder()
-        let apiClient = APIClient(session: session, decoder: decoder)
-        let loginService = LoginService(apiClient: apiClient)
         let authorKeychain = AuthorKeychain()
+        let apiClient = APIClient(
+            session: session,
+            decoder: decoder,
+            keychain: authorKeychain
+        )
+        let loginService = LoginService(apiClient: apiClient)
 
         self.apiClient = apiClient
         self.loginService = loginService
         self.authorKeychain = authorKeychain
+        self.mainAssembly = MainAssembly()
         self.loginAssembly = LoginAssembly(
             loginService: loginService,
-            authorKeychain: authorKeychain
+            authorKeychain: authorKeychain,
+            mainAssembly: mainAssembly
         )
     }
 
-    func makeRootViewController() -> UIViewController {
+    func startNavigationController() -> UINavigationController {
+        let navigationController = UINavigationController(nibName: nil, bundle: nil)
+        navigationController.setViewControllers(
+            [rootViewController(navigationController)],
+            animated: true
+        )
+        navigationController.setNavigationBarHidden(true, animated: false)
+        return navigationController
+    }
+
+    private func rootViewController(
+        _ navigationController: UINavigationController?
+    ) -> UIViewController {
         if isAuthorRegistered() {
-            return makeNavigationController(
-                root: makeMainViewController()
+            return mainAssembly.assembly()
+        } else {
+            return loginAssembly.assembly(
+                navigationController: navigationController
             )
         }
-
-        return makeNavigationController(
-            root: loginAssembly.assembly()
-        )
     }
 
     private func isAuthorRegistered() -> Bool {
@@ -48,19 +65,5 @@ final class AppAssembly {
         } catch {
             return false
         }
-    }
-
-    private func makeMainViewController() -> UIViewController {
-        ViewController()
-    }
-
-    private func makeNavigationController(
-        root: UIViewController
-    ) -> UINavigationController {
-        let navigationController = UINavigationController(
-            rootViewController: root
-        )
-        navigationController.setNavigationBarHidden(true, animated: false)
-        return navigationController
     }
 }

@@ -8,12 +8,17 @@
 import UIKit
 
 final class LoginRouter: ILoginRouter {
-    
-    weak var viewController: UIViewController?
-    
+
+    private let mainAssembly: IMainAssembly
+    weak var navigationController: UINavigationController?
+
+    init(mainAssembly: IMainAssembly) {
+        self.mainAssembly = mainAssembly
+    }
+
     func moveToMain() {
-        viewController?.navigationController?.pushViewController(
-            ViewController(nibName: nil, bundle: nil),
+        navigationController?.setViewControllers(
+            [mainAssembly.assembly()],
             animated: true
         )
     }

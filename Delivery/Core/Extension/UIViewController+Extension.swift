@@ -36,7 +36,7 @@ extension UIViewController {
                 .transport:
             title = "Проблема с подключением"
             
-        case .invalidApiKey:
+        case .invalidApiKey, .missingAuthor:
             title = "Ошибка доступа"
             
         case .httpStatus(let code, _):

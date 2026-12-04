@@ -24,6 +24,8 @@ enum APIError: Error {
     case httpStatus(Int, Data?)
     case decoding(Error)
     case request(Error)
+    
+    case missingAuthor
 }
 
 extension APIError: LocalizedError {
@@ -58,6 +60,8 @@ extension APIError: LocalizedError {
             return "Не удалось обработать ответ сервера."
         case .request:
             return "Не удалось подготовить запрос."
+        case .missingAuthor:
+            return "Проблемы с определением автора"
         }
     }
 

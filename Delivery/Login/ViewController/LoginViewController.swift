@@ -94,7 +94,7 @@ extension LoginViewController: LoginContainerDelegate {
 }
 
 extension LoginViewController: ILoginView {
-    func textFieldError(_ error: String) {
+    func textFieldError(_ error: String?) {
         loginContainer.showError(error)
     }
     

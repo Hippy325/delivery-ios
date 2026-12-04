@@ -30,7 +30,6 @@ final class LoginContainerView: UIView {
         return label
     }()
     private let textField = BaseTextField(
-        title: "Введите ник",
         icon: .personIcon.withTintColor(.faint),
         size: .normal,
         textContentType: .nickname,

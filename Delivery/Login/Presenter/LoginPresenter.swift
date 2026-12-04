@@ -58,6 +58,8 @@ final class LoginPresenter: ILoginPresenter {
         if let validate = validate() {
             view?.textFieldError(validate)
             return
+        } else {
+            view?.textFieldError(nil)
         }
         
         isLoading = true

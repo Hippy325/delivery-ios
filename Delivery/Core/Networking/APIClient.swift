@@ -12,10 +12,16 @@ final class APIClient: IAPIClient {
     private let apiKey = AppSecrets.apiKey
     private let session: URLSession
     private let decoder: JSONDecoder
+    private let keychain: IAuthorKeychain
 
-    init(session: URLSession, decoder: JSONDecoder) {
+    init(
+        session: URLSession,
+        decoder: JSONDecoder,
+        keychain: IAuthorKeychain
+    ) {
         self.session = session
         self.decoder = decoder
+        self.keychain = keychain
     }
 
     func perform<T: Decodable>(
@@ -138,6 +144,10 @@ final class APIClient: IAPIClient {
         urlRequest.allHTTPHeaderFields = try defaultHeaders()
         request.headers.forEach {
             urlRequest.setValue($1, forHTTPHeaderField: $0)
+        }
+        if request.requiresAuthor {
+            guard let id = try keychain.read() else { throw APIError.missingAuthor }
+            urlRequest.setValue(String(id), forHTTPHeaderField: "X-Author-Id")
         }
         urlRequest.httpBody = request.body
 

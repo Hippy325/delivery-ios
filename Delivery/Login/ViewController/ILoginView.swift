@@ -8,7 +8,7 @@
 protocol ILoginView: AnyObject {
     func showApiError(error: APIError)
     func showError(error: Error)
-    func textFieldError(_ error: String)
+    func textFieldError(_ error: String?)
     func showLoading()
     func hideLoading()
 }
