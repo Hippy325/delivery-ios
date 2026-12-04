@@ -19,6 +19,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         options connectionOptions: UIScene.ConnectionOptions
     ) {
         guard let scene = (scene as? UIWindowScene) else { return }
+
+        appAssembly.clearKeychain()
+
         window = UIWindow(windowScene: scene)
         window?.rootViewController = appAssembly.startNavigationController()
         window?.makeKeyAndVisible()

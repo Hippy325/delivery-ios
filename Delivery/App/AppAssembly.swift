@@ -14,6 +14,7 @@ final class AppAssembly {
     private let authorKeychain: IAuthorKeychain
     private let loginAssembly: ILoginAssembly
     private let mainAssembly: IMainAssembly
+    private let appStored: IAppStored
 
     init() {
         let session = URLSession.shared
@@ -35,6 +36,16 @@ final class AppAssembly {
             authorKeychain: authorKeychain,
             mainAssembly: mainAssembly
         )
+        self.appStored = AppStored.shared
+    }
+    
+    func clearKeychain() {
+        guard !appStored.hasLaunchedBefore() else { return }
+
+        do {
+            try authorKeychain.delete()
+            appStored.setHasLaunchedBefore()
+        } catch {}
     }
 
     func startNavigationController() -> UINavigationController {
