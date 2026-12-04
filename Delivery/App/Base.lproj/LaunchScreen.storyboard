@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
@@ -11,9 +11,36 @@
             <objects>
                 <viewController id="01J-lp-oVM" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" image="LaunchArtwork" translatesAutoresizingMaskIntoConstraints="NO" id="Img-Lch-001">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="ШАШЛЫК.РУ" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ttl-Lch-001">
+                                <rect key="frame" x="0.0" y="576" width="393" height="36"/>
+                                <fontDescription key="fontDescription" type="system" weight="bold" pointSize="30"/>
+                                <color key="textColor" red="0.11764705882352941" green="0.10588235294117647" blue="0.09411764705882353" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Доставка шашлыка" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sub-Lch-001">
+                                <rect key="frame" x="0.0" y="620" width="393" height="18"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                <color key="textColor" red="0.47843137254901963" green="0.4470588235294118" blue="0.4196078431372549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" red="1" green="0.96862745098039216" blue="0.94509803921568625" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Img-Lch-001" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="Con-Lch-001"/>
+                            <constraint firstItem="Img-Lch-001" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="Con-Lch-002"/>
+                            <constraint firstAttribute="trailing" secondItem="Img-Lch-001" secondAttribute="trailing" id="Con-Lch-003"/>
+                            <constraint firstAttribute="bottom" secondItem="Img-Lch-001" secondAttribute="bottom" id="Con-Lch-004"/>
+                            <constraint firstItem="Ttl-Lch-001" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="Con-Lch-005"/>
+                            <constraint firstItem="Ttl-Lch-001" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" constant="150" id="Con-Lch-006"/>
+                            <constraint firstItem="Sub-Lch-001" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="Con-Lch-007"/>
+                            <constraint firstItem="Sub-Lch-001" firstAttribute="top" secondItem="Ttl-Lch-001" secondAttribute="bottom" constant="8" id="Con-Lch-008"/>
+                        </constraints>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
                 </viewController>
@@ -22,4 +49,7 @@
             <point key="canvasLocation" x="53" y="375"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="LaunchArtwork" width="393" height="852"/>
+    </resources>
 </document>
