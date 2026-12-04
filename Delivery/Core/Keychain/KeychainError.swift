@@ -13,7 +13,11 @@ enum KeychainError: Error {
     case invalidData
 }
 
+// MARK: - Extension LocalizedError
+
 extension KeychainError: LocalizedError {
+
+    // MARK: - Public properties
 
     var errorDescription: String? {
         switch self {

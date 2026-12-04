@@ -9,6 +9,8 @@ import UIKit
 
 final class BaseTextField: UIView {
 
+    // MARK: - Nested types
+
     enum Size: CGFloat {
         case normal = 52
         case compact = 48
@@ -19,6 +21,16 @@ final class BaseTextField: UIView {
         case success
         case error
     }
+
+    // MARK: - View
+
+    private let titleLabel = UILabel()
+    private let messageLabel = UILabel()
+    private let fieldContainer = UIView()
+    private let contentStack = UIStackView()
+    private let rootStack = UIStackView()
+    private let iconImageView = UIImageView()
+    private let textField = UITextField()
 
     // MARK: - Public properties
 
@@ -90,20 +102,17 @@ final class BaseTextField: UIView {
         didSet { textField.isSecureTextEntry = isSecureTextEntry }
     }
 
+    var isEditing: Bool {
+        textField.isEditing
+    }
+
     var onTextChanged: ((String) -> Void)?
     var onReturn: (() -> Void)?
     var onEditingBegan: (() -> Void)?
     var onEditingEnded: (() -> Void)?
 
-    // MARK: - Views
+    // MARK: - Private properties
 
-    private let titleLabel = UILabel()
-    private let messageLabel = UILabel()
-    private let fieldContainer = UIView()
-    private let contentStack = UIStackView()
-    private let rootStack = UIStackView()
-    private let iconImageView = UIImageView()
-    private let textField = UITextField()
     private let fieldSize: Size
 
     // MARK: - Init
@@ -173,11 +182,7 @@ final class BaseTextField: UIView {
         textField.resignFirstResponder()
     }
 
-    var isEditing: Bool {
-        textField.isEditing
-    }
-
-    // MARK: - Setup
+    // MARK: - Private methods
 
     private func setupUI() {
         backgroundColor = .clear
@@ -296,14 +301,12 @@ final class BaseTextField: UIView {
         }
     }
 
-    // MARK: - Actions
-
     @objc private func editingChanged() {
         onTextChanged?(text)
     }
 }
 
-// MARK: - UITextFieldDelegate
+// MARK: - Extension UITextFieldDelegate
 
 extension BaseTextField: UITextFieldDelegate {
 

@@ -8,6 +8,9 @@
 import Foundation
 
 protocol IAppStored {
+
+    // MARK: - Public methods
+
     func hasLaunchedBefore() -> Bool
     func setHasLaunchedBefore()
 }

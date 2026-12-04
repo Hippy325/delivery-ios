@@ -15,8 +15,10 @@ enum HTTPMethod: String {
     case DELETE
 }
 
-
 protocol APIRequest {
+
+    // MARK: - Public properties
+
     var path: String { get }
     var query: [String: String] { get }
     var method: HTTPMethod { get }
@@ -25,23 +27,28 @@ protocol APIRequest {
     var requiresAuthor: Bool { get }
 }
 
+// MARK: - Extension APIRequest
+
 extension APIRequest {
+
+    // MARK: - Public properties
+
     var body: Data? {
         nil
     }
-    
+
     var headers: [String: String] {
         [:]
     }
-    
+
     var method: HTTPMethod {
         .GET
     }
-    
+
     var query: [String: String] {
         [:]
     }
-    
+
     var requiresAuthor: Bool {
         false
     }

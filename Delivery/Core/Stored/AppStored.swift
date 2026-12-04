@@ -9,25 +9,34 @@ import Foundation
 
 final class AppStored: IAppStored {
 
-    static let shared = AppStored(userDefaults: .standard)
+    // MARK: - Nested types
 
     private enum Keys {
         static let hasLaunchedBefore = "app.hasLaunchedBefore"
         static let legacyFirstLaunch = "firstLaunch"
     }
 
+    // MARK: - Public properties
+
+    static let shared = AppStored(userDefaults: .standard)
+
+    // MARK: - Private properties
+
     private let userDefaults: UserDefaults
+
+    // MARK: - Init
 
     init(userDefaults: UserDefaults) {
         self.userDefaults = userDefaults
     }
+
+    // MARK: - Public methods
 
     func hasLaunchedBefore() -> Bool {
         if userDefaults.bool(forKey: Keys.hasLaunchedBefore) {
             return true
         }
 
-        // Сохраняем поведение для установок, где использовался старый ключ.
         if userDefaults.bool(forKey: Keys.legacyFirstLaunch) {
             userDefaults.set(true, forKey: Keys.hasLaunchedBefore)
             userDefaults.removeObject(forKey: Keys.legacyFirstLaunch)

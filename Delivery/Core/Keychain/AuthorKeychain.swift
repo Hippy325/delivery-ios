@@ -10,14 +10,31 @@ import Security
 
 final class AuthorKeychain: IAuthorKeychain {
 
+    // MARK: - Public properties
+
     static let shared = AuthorKeychain()
+
+    // MARK: - Private properties
 
     private let service: String
     private let account = "author_id"
 
+    private var baseQuery: [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecAttrSynchronizable as String: false
+        ]
+    }
+
+    // MARK: - Init
+
     init(service: String = Bundle.main.bundleIdentifier ?? "Delivery") {
         self.service = service
     }
+
+    // MARK: - Public methods
 
     func save(_ authorID: Int) throws {
         let data = Data(String(authorID).utf8)
@@ -81,14 +98,5 @@ final class AuthorKeychain: IAuthorKeychain {
         guard status == errSecSuccess || status == errSecItemNotFound else {
             throw KeychainError.status(status)
         }
-    }
-
-    private var baseQuery: [String: Any] {
-        [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: account,
-            kSecAttrSynchronizable as String: false
-        ]
     }
 }

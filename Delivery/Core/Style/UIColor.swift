@@ -7,7 +7,12 @@
 
 import UIKit
 
+// MARK: - Extension UIColor
+
 extension UIColor {
+
+    // MARK: - Init
+
     convenience init(hex: String, alpha: CGFloat = 1.0) {
         let cleaned = hex
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -26,9 +31,9 @@ extension UIColor {
             alpha: alpha
         )
     }
-}
 
-extension UIColor {
+    // MARK: - Public properties
+
     static let primary     = UIColor(hex: "#FF6A1A")
     static let primaryDark = UIColor(hex: "#E4550A")
     static let primarySoft = UIColor(hex: "#FFE9DC")

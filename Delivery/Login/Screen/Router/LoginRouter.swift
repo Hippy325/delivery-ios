@@ -9,12 +9,21 @@ import UIKit
 
 final class LoginRouter: ILoginRouter {
 
-    private let mainAssembly: IMainAssembly
+    // MARK: - Public properties
+
     weak var navigationController: UINavigationController?
+
+    // MARK: - Private properties
+
+    private let mainAssembly: IMainAssembly
+
+    // MARK: - Init
 
     init(mainAssembly: IMainAssembly) {
         self.mainAssembly = mainAssembly
     }
+
+    // MARK: - Public methods
 
     func moveToMain() {
         navigationController?.setViewControllers(

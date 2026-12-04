@@ -6,6 +6,9 @@
 //
 
 protocol IAuthorKeychain {
+
+    // MARK: - Public methods
+
     func save(_ authorID: Int) throws
     func read() throws -> Int?
     func delete() throws

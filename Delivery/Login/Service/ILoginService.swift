@@ -6,6 +6,9 @@
 //
 
 protocol ILoginService {
+
+    // MARK: - Public methods
+
     func login(
         nickname: String,
         completion: @escaping (Result<AuthorsResolveDTO, APIError>) -> Void

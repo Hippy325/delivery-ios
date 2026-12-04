@@ -9,12 +9,16 @@ import UIKit
 
 final class AppAssembly {
 
+    // MARK: - Private properties
+
     private let apiClient: IAPIClient
     private let loginService: ILoginService
     private let authorKeychain: IAuthorKeychain
     private let loginAssembly: ILoginAssembly
     private let mainAssembly: IMainAssembly
     private let appStored: IAppStored
+
+    // MARK: - Init
 
     init() {
         let session = URLSession.shared
@@ -38,7 +42,9 @@ final class AppAssembly {
         )
         self.appStored = AppStored.shared
     }
-    
+
+    // MARK: - Public methods
+
     func clearKeychain() {
         guard !appStored.hasLaunchedBefore() else { return }
 
@@ -57,6 +63,8 @@ final class AppAssembly {
         navigationController.setNavigationBarHidden(true, animated: false)
         return navigationController
     }
+
+    // MARK: - Private methods
 
     private func rootViewController(
         _ navigationController: UINavigationController?

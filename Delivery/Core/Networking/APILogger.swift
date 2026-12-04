@@ -8,6 +8,9 @@
 import Foundation
 
 enum APILogger {
+
+    // MARK: - Public methods
+
     static func log(
         request: URLRequest,
         response: URLResponse?,

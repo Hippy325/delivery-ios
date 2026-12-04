@@ -6,6 +6,9 @@
 //
 
 protocol ILoginPresenter {
+
+    // MARK: - Public methods
+
     func login()
     func updateNickname(_ value: String)
 }

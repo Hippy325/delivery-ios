@@ -9,9 +9,13 @@ import UIKit
 
 final class LoginAssembly: ILoginAssembly {
 
+    // MARK: - Private properties
+
     private let loginService: ILoginService
     private let authorKeychain: IAuthorKeychain
     private let mainAssembly: IMainAssembly
+
+    // MARK: - Init
 
     init(
         loginService: ILoginService,
@@ -22,6 +26,8 @@ final class LoginAssembly: ILoginAssembly {
         self.authorKeychain = authorKeychain
         self.mainAssembly = mainAssembly
     }
+
+    // MARK: - Public methods
 
     func assembly(
         navigationController: UINavigationController?

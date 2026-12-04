@@ -24,11 +24,15 @@ enum APIError: Error {
     case httpStatus(Int, Data?)
     case decoding(Error)
     case request(Error)
-    
+
     case missingAuthor
 }
 
+// MARK: - Extension LocalizedError
+
 extension APIError: LocalizedError {
+
+    // MARK: - Public properties
 
     var errorDescription: String? {
         switch self {
@@ -64,6 +68,8 @@ extension APIError: LocalizedError {
             return "Проблемы с определением автора"
         }
     }
+
+    // MARK: - Private methods
 
     private func serverMessage(from data: Data?) -> String? {
         guard

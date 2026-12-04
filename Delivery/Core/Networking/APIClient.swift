@@ -9,10 +9,14 @@ import Foundation
 
 final class APIClient: IAPIClient {
 
+    // MARK: - Private properties
+
     private let apiKey = AppSecrets.apiKey
     private let session: URLSession
     private let decoder: JSONDecoder
     private let keychain: IAuthorKeychain
+
+    // MARK: - Init
 
     init(
         session: URLSession,
@@ -23,6 +27,8 @@ final class APIClient: IAPIClient {
         self.decoder = decoder
         self.keychain = keychain
     }
+
+    // MARK: - Public methods
 
     func perform<T: Decodable>(
         _ request: APIRequest,
@@ -55,6 +61,8 @@ final class APIClient: IAPIClient {
             self.finish(result, completion: completion)
         }.resume()
     }
+
+    // MARK: - Private methods
 
     private func handle<T: Decodable>(
         data: Data?,

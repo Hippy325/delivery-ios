@@ -9,9 +9,15 @@ import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
+    // MARK: - Public properties
+
     var window: UIWindow?
 
+    // MARK: - Private properties
+
     private let appAssembly = AppAssembly()
+
+    // MARK: - Lifecycle
 
     func scene(
         _ scene: UIScene,

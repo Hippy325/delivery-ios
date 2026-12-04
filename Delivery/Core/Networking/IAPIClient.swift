@@ -8,6 +8,9 @@
 import Foundation
 
 protocol IAPIClient: AnyObject {
+
+    // MARK: - Public methods
+
     func perform<T: Decodable>(
         _ request: APIRequest,
         type: T.Type,

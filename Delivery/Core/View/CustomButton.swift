@@ -9,6 +9,8 @@ import UIKit
 
 final class CustomButton: UIButton {
 
+    // MARK: - Nested types
+
     enum ButtonStyle {
         case primary
         case secondary
@@ -40,12 +42,10 @@ final class CustomButton: UIButton {
             }
         }
 
-        /// Ярко-серый фон для отключённой кнопки.
         var disabledBackgroundColor: UIColor {
             UIColor(white: 0.9, alpha: 1)
         }
 
-        /// Чёрный текст и иконка для отключённой кнопки.
         var disabledTitleColor: UIColor {
             .black
         }
@@ -60,8 +60,28 @@ final class CustomButton: UIButton {
         case small = 48
     }
 
+    // MARK: - Public properties
+
+    var title: String? {
+        didSet {
+            configuration?.title = title
+            setNeedsUpdateConfiguration()
+        }
+    }
+
+    var image: UIImage? {
+        didSet {
+            configuration?.imagePadding = image == nil ? 0 : 8
+            setNeedsUpdateConfiguration()
+        }
+    }
+
+    // MARK: - Private properties
+
     private let buttonStyle: ButtonStyle
     private let buttonSize: ButtonSize
+
+    // MARK: - Init
 
     init(
         buttonStyle: ButtonStyle = .primary,
@@ -85,19 +105,7 @@ final class CustomButton: UIButton {
         fatalError("init(coder:) has not been implemented")
     }
 
-    var title: String? {
-        didSet {
-            configuration?.title = title
-            setNeedsUpdateConfiguration()
-        }
-    }
-
-    var image: UIImage? {
-        didSet {
-            configuration?.imagePadding = image == nil ? 0 : 8
-            setNeedsUpdateConfiguration()
-        }
-    }
+    // MARK: - Private methods
 
     private func setupConfiguration() {
         var configuration = UIButton.Configuration.plain()

@@ -8,5 +8,8 @@
 import UIKit
 
 protocol IMainAssembly {
+
+    // MARK: - Public methods
+
     func assembly() -> UIViewController
 }

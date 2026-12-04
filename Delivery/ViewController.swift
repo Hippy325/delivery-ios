@@ -9,10 +9,7 @@ import UIKit
 
 final class ViewController: UIViewController {
 
-    private let iconConfiguration = UIImage.SymbolConfiguration(
-        pointSize: 18,
-        weight: .medium
-    )
+    // MARK: - View
 
     private lazy var primaryButton = makeButton(
         style: .primary,
@@ -41,14 +38,11 @@ final class ViewController: UIViewController {
         title: "Удалить",
         icon: "trash"
     )
+
     private lazy var allItem = ItemView(title: "Все")
     private lazy var constantsItem = ItemView(title: "Постоянные")
     private lazy var nonAddressItem = ItemView(title: "Без адреса")
-    private lazy var filterItems: [ItemView] = [
-        allItem,
-        constantsItem,
-        nonAddressItem
-    ]
+
     private lazy var itemsStackView: UIStackView = {
         let view = UIStackView(arrangedSubviews: [
             allItem,
@@ -62,29 +56,6 @@ final class ViewController: UIViewController {
         view.distribution = .fill
         return view
     }()
-
-    private let allIcons: [UIImage] = [
-        .homeIcon,
-        .usersIcon,
-        .bagIcon,
-        .chartIcon,
-        .searchIcon,
-        .plusIcon,
-        .locationIcon,
-        .phoneIcon,
-        .calendarIcon,
-        .editIcon,
-        .trashIcon,
-        .filterIcon,
-        .clockIcon,
-        .personIcon,
-        .shieldIcon,
-        .mapIcon
-    ]
-    private lazy var iconRows: [[UIImage]] = [
-        Array(allIcons.prefix(8)),
-        Array(allIcons.dropFirst(8).prefix(8))
-    ]
 
     private lazy var iconsTitleLabel: UILabel = {
         let label = UILabel()
@@ -149,13 +120,52 @@ final class ViewController: UIViewController {
         return view
     }()
 
+    // MARK: - Private properties
+
+    private let iconConfiguration = UIImage.SymbolConfiguration(
+        pointSize: 18,
+        weight: .medium
+    )
+
+    private lazy var filterItems: [ItemView] = [
+        allItem,
+        constantsItem,
+        nonAddressItem
+    ]
+
+    private let allIcons: [UIImage] = [
+        .homeIcon,
+        .usersIcon,
+        .bagIcon,
+        .chartIcon,
+        .searchIcon,
+        .plusIcon,
+        .locationIcon,
+        .phoneIcon,
+        .calendarIcon,
+        .editIcon,
+        .trashIcon,
+        .filterIcon,
+        .clockIcon,
+        .personIcon,
+        .shieldIcon,
+        .mapIcon
+    ]
+
+    private lazy var iconRows: [[UIImage]] = [
+        Array(allIcons.prefix(8)),
+        Array(allIcons.dropFirst(8).prefix(8))
+    ]
+
+    // MARK: - Lifecycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
         view.backgroundColor = .background
         view.addSubview(scrollView)
         scrollView.addSubview(stackView)
-        
+
         let disabledButton = makeButton(
             style: .primary,
             size: .normal,
@@ -172,6 +182,8 @@ final class ViewController: UIViewController {
 
         setupUI()
     }
+
+    // MARK: - Private methods
 
     private func setupFilters() {
         filterItems.forEach {

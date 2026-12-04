@@ -8,11 +8,16 @@
 import Foundation
 
 struct AuthorsResolveDTO: Decodable {
+
+    // MARK: - Public properties
+
     let id: Int
     let nickname: String
     let createdAt: String
     let lastSeenAt: String
-    
+
+    // MARK: - Nested types
+
     enum CodingKeys: String, CodingKey {
         case id = "id"
         case nickname = "nickname"

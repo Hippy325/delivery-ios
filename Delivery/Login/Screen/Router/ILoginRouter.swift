@@ -6,5 +6,8 @@
 //
 
 protocol ILoginRouter {
+
+    // MARK: - Public methods
+
     func moveToMain()
 }

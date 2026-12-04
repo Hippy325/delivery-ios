@@ -9,6 +9,22 @@ import Foundation
 
 enum AppSecrets {
 
+    // MARK: - Public properties
+
+    static var apiKey: String? {
+        guard
+            let value = values["API_KEY"] as? String,
+            !value.isEmpty,
+            value != "YOUR_API_KEY_HERE"
+        else {
+            return nil
+        }
+
+        return value
+    }
+
+    // MARK: - Private properties
+
     private static let values: [String: Any] = {
         guard
             let url = Bundle.main.url(forResource: "Secrets", withExtension: "plist"),
@@ -24,16 +40,4 @@ enum AppSecrets {
 
         return plist
     }()
-
-    static var apiKey: String? {
-        guard
-            let value = values["API_KEY"] as? String,
-            !value.isEmpty,
-            value != "YOUR_API_KEY_HERE"
-        else {
-            return nil
-        }
-
-        return value
-    }
 }

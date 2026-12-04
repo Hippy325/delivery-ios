@@ -8,6 +8,9 @@
 import UIKit
 
 protocol ILoginAssembly {
+
+    // MARK: - Public methods
+
     func assembly(
         navigationController: UINavigationController?
     ) -> UIViewController

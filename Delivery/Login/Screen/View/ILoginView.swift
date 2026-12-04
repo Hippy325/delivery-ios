@@ -6,6 +6,9 @@
 //
 
 protocol ILoginView: AnyObject {
+
+    // MARK: - Public methods
+
     func showApiError(error: APIError)
     func showError(error: Error)
     func textFieldError(_ error: String?)

@@ -9,12 +9,16 @@ import UIKit
 
 final class ItemView: UIControl {
 
+    // MARK: - View
+
     private lazy var label: UILabel = {
         let label = UILabel()
         label.font = .footnoteRegular
         label.isUserInteractionEnabled = false
         return label
     }()
+
+    // MARK: - Public properties
 
     override var isSelected: Bool {
         didSet {
@@ -34,6 +38,8 @@ final class ItemView: UIControl {
         }
     }
 
+    // MARK: - Init
+
     init(title: String) {
         super.init(frame: .zero)
 
@@ -50,10 +56,14 @@ final class ItemView: UIControl {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // MARK: - Public methods
+
     override func accessibilityActivate() -> Bool {
         sendActions(for: .touchUpInside)
         return true
     }
+
+    // MARK: - Private methods
 
     private func setupUI() {
         layer.cornerRadius = 16

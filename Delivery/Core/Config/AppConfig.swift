@@ -9,6 +9,21 @@ import Foundation
 
 enum AppConfig {
 
+    // MARK: - Public properties
+
+    static var apiBaseURL: URL? {
+        guard
+            let value = values["API_BASE_URL"] as? String,
+            !value.isEmpty
+        else {
+            return nil
+        }
+
+        return URL(string: value)
+    }
+
+    // MARK: - Private properties
+
     private static let values: [String: Any] = {
         guard
             let url = Bundle.main.url(forResource: "AppConfig", withExtension: "plist"),
@@ -24,15 +39,4 @@ enum AppConfig {
 
         return plist
     }()
-
-    static var apiBaseURL: URL? {
-        guard
-            let value = values["API_BASE_URL"] as? String,
-            !value.isEmpty
-        else {
-            return nil
-        }
-
-        return URL(string: value)
-    }
 }
