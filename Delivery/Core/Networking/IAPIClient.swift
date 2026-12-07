@@ -15,5 +15,5 @@ protocol IAPIClient: AnyObject {
         _ request: APIRequest,
         type: T.Type,
         completion: @escaping (Result<T, APIError>) -> Void
-    )
+    ) -> Cancellable
 }

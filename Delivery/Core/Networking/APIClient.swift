@@ -34,20 +34,20 @@ final class APIClient: IAPIClient {
         _ request: APIRequest,
         type: T.Type,
         completion: @escaping (Result<T, APIError>) -> Void
-    ) {
+    ) -> Cancellable {
         let urlRequest: URLRequest
 
         do {
             urlRequest = try makeRequest(request)
         } catch let error as APIError {
             finish(.failure(error), completion: completion)
-            return
+            return EmptyCancellable()
         } catch {
             finish(.failure(.request(error)), completion: completion)
-            return
+            return EmptyCancellable()
         }
 
-        session.dataTask(with: urlRequest) { [weak self] data, response, error in
+        let task = session.dataTask(with: urlRequest) { [weak self] data, response, error in
             guard let self else { return }
 
             APILogger.log(request: urlRequest, response: response, data: data)
@@ -59,7 +59,9 @@ final class APIClient: IAPIClient {
             )
 
             self.finish(result, completion: completion)
-        }.resume()
+        }
+        task.resume()
+        return task
     }
 
     // MARK: - Private methods

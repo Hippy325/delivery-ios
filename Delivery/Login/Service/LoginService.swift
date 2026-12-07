@@ -22,7 +22,7 @@ final class LoginService: ILoginService {
     func login(
         nickname: String,
         completion: @escaping (Result<AuthorsResolveDTO, APIError>) -> Void
-    ) {
+    ) -> Cancellable {
         apiClient.perform(
             LoginRequest(nickname: nickname),
             type: AuthorsResolveDTO.self

@@ -12,5 +12,5 @@ protocol ILoginService {
     func login(
         nickname: String,
         completion: @escaping (Result<AuthorsResolveDTO, APIError>) -> Void
-    )
+    ) -> Cancellable
 }

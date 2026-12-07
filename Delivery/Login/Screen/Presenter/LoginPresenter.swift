@@ -20,6 +20,7 @@ final class LoginPresenter: ILoginPresenter {
     private let router: ILoginRouter
     private var nickname: String = ""
     private var isLoading = false
+    private var cancelable: (any Cancellable)?
 
     // MARK: - Init
 
@@ -31,6 +32,10 @@ final class LoginPresenter: ILoginPresenter {
         self.loginService = loginService
         self.authorKeychain = authorKeychain
         self.router = router
+    }
+    
+    deinit {
+        cancelable?.cancel()
     }
 
     // MARK: - Public methods
@@ -48,13 +53,13 @@ final class LoginPresenter: ILoginPresenter {
         isLoading = true
         view?.showLoading()
 
-        loginService.login(
+        cancelable = loginService.login(
             nickname: nickname
         ) { [weak self] result in
             guard let self else { return }
+            cancelable = nil
             isLoading = false
             view?.hideLoading()
-
             switch result {
             case .failure(let error):
                 view?.showApiError(error: error)
