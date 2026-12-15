@@ -26,8 +26,6 @@ final class LoginService: ILoginService {
         apiClient.perform(
             LoginRequest(nickname: nickname),
             type: AuthorsResolveDTO.self
-        ) { result in
-            completion(result)
-        }
+        ) { completion($0) }
     }
 }

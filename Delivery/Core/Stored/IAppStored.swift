@@ -11,6 +11,11 @@ protocol IAppStored {
 
     // MARK: - Public methods
 
+    // launching
     func hasLaunchedBefore() -> Bool
     func setHasLaunchedBefore()
+    
+    // nickname
+    func getNickname() -> String?
+    func saveNickName(_ nickname: String)
 }

@@ -85,7 +85,20 @@ extension UIViewController {
         )
     }
 
+    func showLoadingIndicator() {
+        let overlay = loadingOverlayView ?? makeLoadingOverlayView()
+        overlay.startAnimating()
+    }
+
+    func hideLoadingIndicator() {
+        loadingOverlayView?.stopAnimating()
+    }
+
     // MARK: - Private properties
+
+    private var loadingOverlayView: LoadingOverlayView? {
+        view.subviews.compactMap { $0 as? LoadingOverlayView }.first
+    }
 
     private var topViewController: UIViewController {
         if let presented = presentedViewController {
@@ -109,6 +122,21 @@ extension UIViewController {
 
     @objc private func dismissKeyboard() {
         view.endEditing(true)
+    }
+
+    private func makeLoadingOverlayView() -> LoadingOverlayView {
+        let overlay = LoadingOverlayView()
+        overlay.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(overlay)
+
+        NSLayoutConstraint.activate([
+            overlay.topAnchor.constraint(equalTo: view.topAnchor),
+            overlay.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            overlay.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            overlay.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+
+        return overlay
     }
 
     private func presentErrorAlert(title: String, message: String?) {

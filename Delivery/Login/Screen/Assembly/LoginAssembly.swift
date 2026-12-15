@@ -13,6 +13,7 @@ final class LoginAssembly: ILoginAssembly {
 
     private let loginService: ILoginService
     private let authorKeychain: IAuthorKeychain
+    private let appStored: IAppStored
     private let mainAssembly: IMainAssembly
 
     // MARK: - Init
@@ -20,11 +21,13 @@ final class LoginAssembly: ILoginAssembly {
     init(
         loginService: ILoginService,
         authorKeychain: IAuthorKeychain,
-        mainAssembly: IMainAssembly
+        mainAssembly: IMainAssembly,
+        appStored: IAppStored
     ) {
         self.loginService = loginService
         self.authorKeychain = authorKeychain
         self.mainAssembly = mainAssembly
+        self.appStored = appStored
     }
 
     // MARK: - Public methods
@@ -36,7 +39,8 @@ final class LoginAssembly: ILoginAssembly {
         let presenter = LoginPresenter(
             loginService: loginService,
             authorKeychain: authorKeychain,
-            router: router
+            router: router,
+            appStored: appStored
         )
         let viewController = LoginViewController(presenter: presenter)
         presenter.view = viewController

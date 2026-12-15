@@ -11,5 +11,7 @@ protocol IMainAssembly {
 
     // MARK: - Public methods
 
-    func assembly() -> UIViewController
+    func assembly(
+        navigationController: UINavigationController?
+    ) -> UIViewController
 }

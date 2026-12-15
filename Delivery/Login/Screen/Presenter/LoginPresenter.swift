@@ -17,6 +17,7 @@ final class LoginPresenter: ILoginPresenter {
 
     private let loginService: ILoginService
     private let authorKeychain: IAuthorKeychain
+    private let appStored: IAppStored
     private let router: ILoginRouter
     private var nickname: String = ""
     private var isLoading = false
@@ -27,11 +28,13 @@ final class LoginPresenter: ILoginPresenter {
     init(
         loginService: ILoginService,
         authorKeychain: IAuthorKeychain,
-        router: ILoginRouter
+        router: ILoginRouter,
+        appStored: IAppStored
     ) {
         self.loginService = loginService
         self.authorKeychain = authorKeychain
         self.router = router
+        self.appStored = appStored
     }
     
     deinit {
@@ -66,6 +69,7 @@ final class LoginPresenter: ILoginPresenter {
             case .success(let dto):
                 do {
                     try authorKeychain.save(dto.id)
+                    appStored.saveNickName(dto.nickname)
                     router.moveToMain()
                 } catch (let error) {
                     view?.showError(error: error)

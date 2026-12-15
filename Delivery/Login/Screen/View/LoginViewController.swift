@@ -14,21 +14,6 @@ final class LoginViewController: UIViewController {
     private let appBar = LoginAppBarView()
     private let loginContainer = LoginContainerView()
 
-    private lazy var loadingOverlay: UIView = {
-        let view = UIView()
-        view.backgroundColor = UIColor.black.withAlphaComponent(0.35)
-        view.isHidden = true
-        view.accessibilityViewIsModal = true
-        return view
-    }()
-
-    private lazy var activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .large)
-        indicator.color = .white
-        indicator.hidesWhenStopped = true
-        return indicator
-    }()
-
     // MARK: - Private properties
 
     private let presenter: ILoginPresenter
@@ -73,26 +58,6 @@ final class LoginViewController: UIViewController {
             loginContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             loginContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
         ])
-
-        setupLoadingView()
-    }
-
-    private func setupLoadingView() {
-        view.addSubview(loadingOverlay)
-        loadingOverlay.addSubview(activityIndicator)
-
-        loadingOverlay.translatesAutoresizingMaskIntoConstraints = false
-        activityIndicator.translatesAutoresizingMaskIntoConstraints = false
-
-        NSLayoutConstraint.activate([
-            loadingOverlay.topAnchor.constraint(equalTo: view.topAnchor),
-            loadingOverlay.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            loadingOverlay.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            loadingOverlay.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-
-            activityIndicator.centerXAnchor.constraint(equalTo: loadingOverlay.centerXAnchor),
-            activityIndicator.centerYAnchor.constraint(equalTo: loadingOverlay.centerYAnchor),
-        ])
     }
 }
 
@@ -119,15 +84,10 @@ extension LoginViewController: ILoginView {
 
     func showLoading() {
         view.endEditing(true)
-        view.bringSubviewToFront(loadingOverlay)
-        loadingOverlay.isHidden = false
-        loadingOverlay.accessibilityViewIsModal = true
-        activityIndicator.startAnimating()
+        showLoadingIndicator()
     }
 
     func hideLoading() {
-        activityIndicator.stopAnimating()
-        loadingOverlay.isHidden = true
-        loadingOverlay.accessibilityViewIsModal = false
+        hideLoadingIndicator()
     }
 }

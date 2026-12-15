@@ -34,10 +34,13 @@ extension UIColor {
 
     // MARK: - Public properties
 
-    static let primary     = UIColor(hex: "#FF6A1A")
-    static let primaryDark = UIColor(hex: "#E4550A")
-    static let primarySoft = UIColor(hex: "#FFE9DC")
-    static let primaryPale = UIColor(hex: "#FFF1E8")
+    static let primary       = UIColor(hex: "#FF6A1A")
+    static let primaryDark   = UIColor(hex: "#E4550A")
+    static let primarySoft   = UIColor(hex: "#FFE9DC")
+    static let primaryPale   = UIColor(hex: "#FFF1E8")
+    static let primaryBorder = UIColor(hex: "#FFD9C2")
+    static let primaryLight  = UIColor(hex: "#FFE3D4")
+    static let primaryMuted  = UIColor(hex: "#FFD9C5")
 
     static let surface    = UIColor(hex: "#FFFFFF")
     static let ink        = UIColor(hex: "#1E1B18")

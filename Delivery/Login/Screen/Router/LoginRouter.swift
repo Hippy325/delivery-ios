@@ -27,7 +27,7 @@ final class LoginRouter: ILoginRouter {
 
     func moveToMain() {
         navigationController?.setViewControllers(
-            [mainAssembly.assembly()],
+            [mainAssembly.assembly(navigationController: navigationController)],
             animated: true
         )
     }

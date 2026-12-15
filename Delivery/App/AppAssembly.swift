@@ -30,17 +30,20 @@ final class AppAssembly {
             keychain: authorKeychain
         )
         let loginService = LoginService(apiClient: apiClient)
+        let mainService = MainService(apiClient: apiClient)
 
+        self.appStored = AppStored.shared
         self.apiClient = apiClient
         self.loginService = loginService
         self.authorKeychain = authorKeychain
-        self.mainAssembly = MainAssembly()
+        self.mainAssembly = MainAssembly(mainService: mainService)
         self.loginAssembly = LoginAssembly(
             loginService: loginService,
             authorKeychain: authorKeychain,
-            mainAssembly: mainAssembly
+            mainAssembly: mainAssembly,
+            appStored: appStored
         )
-        self.appStored = AppStored.shared
+        
     }
 
     // MARK: - Public methods
@@ -70,7 +73,7 @@ final class AppAssembly {
         _ navigationController: UINavigationController?
     ) -> UIViewController {
         if isAuthorRegistered() {
-            return mainAssembly.assembly()
+            return mainAssembly.assembly(navigationController: navigationController)
         } else {
             return loginAssembly.assembly(
                 navigationController: navigationController

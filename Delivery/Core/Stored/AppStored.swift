@@ -49,4 +49,12 @@ final class AppStored: IAppStored {
     func setHasLaunchedBefore() {
         userDefaults.set(true, forKey: Keys.hasLaunchedBefore)
     }
+    
+    func getNickname() -> String? {
+        userDefaults.string(forKey: "UserNickname")
+    }
+    
+    func saveNickName(_ nickname: String) {
+        userDefaults.set(nickname, forKey: "UserNickname")
+    }
 }
