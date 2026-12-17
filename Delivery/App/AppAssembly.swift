@@ -15,7 +15,7 @@ final class AppAssembly {
     private let loginService: ILoginService
     private let authorKeychain: IAuthorKeychain
     private let loginAssembly: ILoginAssembly
-    private let mainAssembly: IMainAssembly
+    private let rootTabBarAssembly: IRootTabBarAssembly
     private let appStored: IAppStored
 
     // MARK: - Init
@@ -31,16 +31,18 @@ final class AppAssembly {
         )
         let loginService = LoginService(apiClient: apiClient)
         let mainService = MainService(apiClient: apiClient)
+        let mainAssembly = MainAssembly(mainService: mainService)
+        let rootTabBarAssembly = RootTabBarAssembly(mainAssembly: mainAssembly)
 
         self.appStored = AppStored.shared
         self.apiClient = apiClient
         self.loginService = loginService
         self.authorKeychain = authorKeychain
-        self.mainAssembly = MainAssembly(mainService: mainService)
+        self.rootTabBarAssembly = rootTabBarAssembly
         self.loginAssembly = LoginAssembly(
             loginService: loginService,
             authorKeychain: authorKeychain,
-            mainAssembly: mainAssembly,
+            rootTabBarAssembly: rootTabBarAssembly,
             appStored: appStored
         )
         
@@ -73,7 +75,7 @@ final class AppAssembly {
         _ navigationController: UINavigationController?
     ) -> UIViewController {
         if isAuthorRegistered() {
-            return mainAssembly.assembly(navigationController: navigationController)
+            return rootTabBarAssembly.assembly()
         } else {
             return loginAssembly.assembly(
                 navigationController: navigationController

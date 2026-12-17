@@ -14,19 +14,19 @@ final class LoginAssembly: ILoginAssembly {
     private let loginService: ILoginService
     private let authorKeychain: IAuthorKeychain
     private let appStored: IAppStored
-    private let mainAssembly: IMainAssembly
+    private let rootTabBarAssembly: IRootTabBarAssembly
 
     // MARK: - Init
 
     init(
         loginService: ILoginService,
         authorKeychain: IAuthorKeychain,
-        mainAssembly: IMainAssembly,
+        rootTabBarAssembly: IRootTabBarAssembly,
         appStored: IAppStored
     ) {
         self.loginService = loginService
         self.authorKeychain = authorKeychain
-        self.mainAssembly = mainAssembly
+        self.rootTabBarAssembly = rootTabBarAssembly
         self.appStored = appStored
     }
 
@@ -35,7 +35,7 @@ final class LoginAssembly: ILoginAssembly {
     func assembly(
         navigationController: UINavigationController?
     ) -> UIViewController {
-        let router = LoginRouter(mainAssembly: mainAssembly)
+        let router = LoginRouter(rootTabBarAssembly: rootTabBarAssembly)
         let presenter = LoginPresenter(
             loginService: loginService,
             authorKeychain: authorKeychain,

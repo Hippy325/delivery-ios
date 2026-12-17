@@ -15,19 +15,19 @@ final class LoginRouter: ILoginRouter {
 
     // MARK: - Private properties
 
-    private let mainAssembly: IMainAssembly
+    private let rootTabBarAssembly: IRootTabBarAssembly
 
     // MARK: - Init
 
-    init(mainAssembly: IMainAssembly) {
-        self.mainAssembly = mainAssembly
+    init(rootTabBarAssembly: IRootTabBarAssembly) {
+        self.rootTabBarAssembly = rootTabBarAssembly
     }
 
     // MARK: - Public methods
 
     func moveToMain() {
         navigationController?.setViewControllers(
-            [mainAssembly.assembly(navigationController: navigationController)],
+            [rootTabBarAssembly.assembly()],
             animated: true
         )
     }

@@ -15,7 +15,9 @@ final class MainRouter: IMainRouter {
 
     // MARK: - Public methods
 
-    func showNewOrder() {}
+    func showNewOrder() {
+        navigationController?.pushViewController(ViewController(), animated: true)
+    }
 
     func showRegularClients() {}
 
