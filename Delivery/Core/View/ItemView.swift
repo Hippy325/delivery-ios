@@ -13,7 +13,7 @@ final class ItemView: UIControl {
 
     private lazy var label: UILabel = {
         let label = UILabel()
-        label.font = .footnoteRegular
+        label.font = .footnoteMedium
         label.isUserInteractionEnabled = false
         return label
     }()

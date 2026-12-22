@@ -32,7 +32,12 @@ final class AppAssembly {
         let loginService = LoginService(apiClient: apiClient)
         let mainService = MainService(apiClient: apiClient)
         let mainAssembly = MainAssembly(mainService: mainService)
-        let rootTabBarAssembly = RootTabBarAssembly(mainAssembly: mainAssembly)
+        let customersService = CustomersService(apiClient: apiClient)
+        let customersAssembly = CustomersAssembly(customersService: customersService)
+        let rootTabBarAssembly = RootTabBarAssembly(
+            mainAssembly: mainAssembly,
+            customersAssembly: customersAssembly
+        )
 
         self.appStored = AppStored.shared
         self.apiClient = apiClient

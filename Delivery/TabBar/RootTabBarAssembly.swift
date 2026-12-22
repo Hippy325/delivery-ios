@@ -12,7 +12,7 @@ final class RootTabBarAssembly: IRootTabBarAssembly {
     // MARK: - Private properties
     
     private let mainAssembly: IMainAssembly
-    private let clientsAssembly: (any IScreenAssembly)?
+    private let customersAssembly: IScreenAssembly
     private let ordersAssembly: (any IScreenAssembly)?
     private let statisticsAssembly: (any IScreenAssembly)?
     
@@ -20,12 +20,12 @@ final class RootTabBarAssembly: IRootTabBarAssembly {
     
     init(
         mainAssembly: IMainAssembly,
-        clientsAssembly: (any IScreenAssembly)? = nil,
+        customersAssembly: IScreenAssembly,
         ordersAssembly: (any IScreenAssembly)? = nil,
         statisticsAssembly: (any IScreenAssembly)? = nil
     ) {
         self.mainAssembly = mainAssembly
-        self.clientsAssembly = clientsAssembly
+        self.customersAssembly = customersAssembly
         self.ordersAssembly = ordersAssembly
         self.statisticsAssembly = statisticsAssembly
     }
@@ -37,8 +37,8 @@ final class RootTabBarAssembly: IRootTabBarAssembly {
             .home: makeController(
                 assembly: mainAssembly
             ),
-            .clients: makeController(
-                assembly: clientsAssembly
+            .customers: makeController(
+                assembly: customersAssembly
             ),
             .orders: makeController(
                 assembly: ordersAssembly

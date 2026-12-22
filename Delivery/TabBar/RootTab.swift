@@ -9,7 +9,7 @@ import UIKit
 
 enum RootTab: CaseIterable {
     case home
-    case clients
+    case customers
     case orders
     case statistics
 
@@ -18,7 +18,7 @@ enum RootTab: CaseIterable {
     var title: String {
         switch self {
         case .home:       return "Главная"
-        case .clients:    return "Клиенты"
+        case .customers:  return "Клиенты"
         case .orders:     return "Заказы"
         case .statistics: return "Статистика"
         }
@@ -37,7 +37,7 @@ enum RootTab: CaseIterable {
     private var icon: UIImage {
         switch self {
         case .home:       return .homeIcon
-        case .clients:    return .usersIcon
+        case .customers:  return .usersIcon
         case .orders:     return .bagIcon
         case .statistics: return .chartIcon
         }
